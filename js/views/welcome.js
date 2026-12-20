@@ -1,4 +1,5 @@
-import { setTop, modal, esc } from '../ui.js';
+import { setTop, modal, esc, toast, downloadFile, n0 } from '../ui.js';
+import * as db from '../db.js';
 import { setMode } from '../app.js';
 import { cloudConfigured } from '../config.js';
 
@@ -10,6 +11,7 @@ export default {
         <img src="icons/icon-192.png" alt="">
         <h1>BenaFit</h1>
         <p class="muted">Geräte, Gewichte und Wiederholungen im Fitnessstudio festhalten und die Fortschritte sehen.</p>
+        <div data-rescue></div>
         <div class="stack">
           <button class="btn primary big block" data-m="demo">▶ Demo ausprobieren</button>
           <p class="muted small">Mit Beispieldaten aus 10 Wochen, damit du alle Diagramme, Rekorde und Abzeichen siehst.</p>
@@ -36,5 +38,42 @@ export default {
       }
       setMode(b.dataset.m);
     });
+    rescueCards(el.querySelector('[data-rescue]'));
   },
 };
+
+/**
+ * Rettung: Liegen von einem früheren Konto noch Daten auf diesem Gerät (Datenbank «fitness-u-…»),
+ * lassen sie sich hier ohne Anmeldung als Sicherung herunterladen – z. B. wenn der Server nicht erreichbar ist.
+ */
+async function rescueCards(box) {
+  if (!box || !indexedDB.databases) return;
+  let names = [];
+  try { names = (await indexedDB.databases()).map(d => d.name).filter(n => n && n.startsWith('fitness-u-')); } catch { return; }
+  for (const name of names) {
+    try {
+      await db.open(name, name.slice('fitness-u-'.length));
+      const sets = db.rawAll('sets').filter(s => !s.deleted_at).length;
+      const body = db.rawAll('body_metrics').filter(s => !s.deleted_at).length;
+      if (!sets && !body) continue;
+      const who = db.rawAll('profiles')[0]?.display_name || '';
+      const card = document.createElement('div');
+      card.className = 'card rescue';
+      card.innerHTML = `<b>Gespeicherte Daten${who ? ` von ${esc(who)}` : ''} auf diesem Gerät</b>
+        <p class="muted small" style="margin:4px 0 10px">${n0(sets)} Sätze · ${n0(body)} Messungen. Lade sie als Sicherung herunter, damit nichts verloren geht.</p>
+        <button class="btn primary block">Sicherung herunterladen</button>`;
+      card.querySelector('button').onclick = async e => {
+        const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Wird erstellt …';
+        try {
+          await db.open(name, name.slice('fitness-u-'.length));
+          const { createBackup } = await import('../backup.js');
+          const stamp = new Date().toISOString().slice(0, 10);
+          downloadFile(`benafit-sicherung-${who ? who.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' : ''}${stamp}.json`, await createBackup(), 'application/json');
+          toast('Sicherung gespeichert (Ordner «Downloads»)');
+        } catch (err) { toast(esc(err.message || String(err)), '', 5000); }
+        btn.disabled = false; btn.textContent = 'Nochmals herunterladen';
+      };
+      box.appendChild(card);
+    } catch (err) { console.warn('Rettung', name, err); }
+  }
+}
