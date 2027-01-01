@@ -12,7 +12,8 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Phase | Thema | Details | Wer | Modell | Aufwand | Prio | Status | Abhängig von |
 |---|---|---|---|---|---|---|---|---|---|
-| 32 | 1 | Supabase wieder in Betrieb | Projekt «bena-fit» war nur pausiert (eigene Gratis-Organisation), Wiederherstellung am 01.01.2027 gestartet. Danach prüfen: Anmeldung, Daten, Withings, Functions; entscheiden, wie künftige Pausen verhindert werden | Claude + Maurice | Opus | 30 | hoch | in Arbeit | – |
+| 33 | 1 | Supabase-Pausen verhindern | Gratis-Projekte werden nach etwa einer Woche ohne Nutzung pausiert. Entweder Projekt in «benaapps GmbH» (PRO, tägliche Backups, kostenpflichtig) übertragen oder gratis bleiben und regelmässig nutzen | Maurice | – | 10 | hoch | offen | – |
+| 34 | 1 | Schritte von Maurice fehlen seit 24.10. | Gewicht kam weiter an (bis 29.11.), Schritte nur bis 24.10.; bei Sabine bis 28.11. vorhanden. Withings-Abruf prüfen | Claude + Maurice | Sonnet | 30 | mittel | offen | – |
 | 1 | 1 | Studio-Test | Geräte mit Foto anlegen, Sätze erfassen, Flugmodus, Sauna, Standort speichern; Feedback mit Screenshots. Erster Teil erledigt (Standort gespeichert, Sauna erfasst) | Maurice | – | 60 | hoch | in Arbeit | – |
 | 2 | 1 | Feedback einarbeiten | Anpassungen nach dem Studio-Test | Claude | Sonnet | 60 | hoch | laufend | 1 |
 | 3 | 1 | Sabine und Remy anmelden | Sabine ist angemeldet (Name fehlt noch), Remy hat sich angemeldet; Claude prüft danach in der Datenbank | Sabine, Remy | – | 10 | hoch | in Arbeit | – |
@@ -38,6 +39,7 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Thema | Details | Erledigt am |
 |---|---|---|---|
+| E57 | Supabase wieder in Betrieb | Projekt «bena-fit» war pausiert, am 01.01.2027 fortgesetzt. Kontrolle: Login-Dienst und vier Functions antworten, Daten vollständig (Maurice 164 Sätze, Sabine 519), Withings-Verbindungen vorhanden (Nr. 32) | 01.01.2027 |
 | E56 | Sicherung ins neue Konto einspielen | «Sicherung einspielen» schreibt Daten aus einem früheren Konto auf das angemeldete Konto um (vorher hätte der Abgleich blockiert); Test dazu. Version 2027.01.01-1 | 01.01.2027 |
 | E55 | Rettungs-Knopf im Willkommen | Sind auf dem Gerät noch Daten eines Kontos gespeichert, lassen sie sich ohne Anmeldung als Sicherung herunterladen. Version 2026.12.20-1 | 20.12.2026 |
 | E54 | Speichern-Kachel kleiner | Goldene Kachel «Satz speichern» gleich gross wie das Gerätebild (96 × 96) mit grauem Rahmen (Wunsch Maurice 22.11.). Version 2026.11.22-4 | 22.11.2026 |
