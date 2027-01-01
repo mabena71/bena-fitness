@@ -1,6 +1,6 @@
 // Tests für die reinen Rechenfunktionen. Aufruf: tests.html im Browser öffnen.
 import {
-  sessions, isRecord, recordEvents, ghostCompare, comeback, prefill, best, rolling, bodyRecordEvents,
+  sessions, isRecord, recordEvents, ghostCompare, prefill, best, rolling, bodyRecordEvents,
   weekStreak, sinkingWeekStreak, roundStep, dayKey, addDays, analyze, saunaStats, challengeScore, stepStats,
   bodyLoss, bodyTrend,
 } from './stats.js';
@@ -92,22 +92,14 @@ test('Geister: mehr Gewicht mit weniger Wiederholungen gilt als besser', () => {
   eq(ghostCompare({ weight_kg: 40, reps: 12 }, { weight_kg: 40, reps: 12 }, 'machine'), 0);
 });
 
-test('Comeback: unter 14 Tagen nichts, ab 14 Tagen −10 %, ab 28 Tagen −20 %', () => {
-  eq(comeback([set('a', at(13), 50, 10)]), null);
-  eq(comeback([set('a', at(14), 50, 10)]).factor, 0.9);
-  eq(comeback([set('a', at(30), 50, 10)]).factor, 0.8);
+test('Vorbelegung: auch nach langer Pause das Gewicht vom letzten Mal, ohne Abzug', () => {
+  eq(prefill([set('a', at(20), 50, 10)], ex('a')), { weight_kg: 50, reps: 10 });
+  eq(prefill([set('a', at(90), 50, 10)], ex('a')), { weight_kg: 50, reps: 10 });
 });
 
-test('Vorbelegung: Comeback rundet auf den Gewichtsschritt', () => {
-  const p = prefill([set('a', at(20), 50, 10)], ex('a'));
-  eq(p.weight_kg, 45);
-  ok(p.comeback);
-});
-
-test('Vorbelegung: heute schon trainiert, dann kein Abschlag', () => {
+test('Vorbelegung: heute schon trainiert, dann gilt der Satz von heute', () => {
   const p = prefill([set('a', at(20), 50, 10), set('a', at(0, 0, 1), 47.5, 9)], ex('a'));
   eq(p.weight_kg, 47.5);
-  eq(p.comeback, undefined);
 });
 
 test('Runden auf Gewichtsschritt', () => {

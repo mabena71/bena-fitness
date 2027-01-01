@@ -31,7 +31,6 @@ export default {
       duration_min: init.duration_min ?? (isSauna ? 12 : 20), distance_km: init.distance_km ?? null,
       feel: 2, is_warmup: !!init.is_warmup, note: '', at: null,
     };
-    const comebackInfo = init.comeback || null;
     let showNote = false;
     let historyLimit = 12;
 
@@ -62,7 +61,6 @@ export default {
               </div>
               ${ex.notes ? `<p class="small" style="margin:12px 0 0;white-space:pre-wrap">${icon('note', 16)} ${esc(ex.notes)}</p>` : ''}
               <div class="ex-divider"></div>
-              ${comebackInfo && !todays.length ? `<div class="notice warn">${icon('sprout', 16)} <b>Sanfter Wiedereinstieg:</b> ${comebackInfo.days} Tage Pause. Gewicht um ${Math.round((1 - comebackInfo.factor) * 100)} % reduziert vorgeschlagen.</div>` : ''}
               <div class="entry" ${isSauna ? 'style="grid-template-columns:1fr"' : ''}>
                 ${isSauna ? stepperHtml('duration_min', 'Minuten', entry.duration_min) : isCardio ? stepperHtml('duration_min', 'Minuten', entry.duration_min) + stepperHtml('distance_km', 'km', entry.distance_km, 'decimal')
                   : stepperHtml('weight_kg', isBody ? 'Zusatz-kg' : 'kg', entry.weight_kg, 'decimal') + stepperHtml('reps', 'Wdh.', entry.reps)}

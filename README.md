@@ -26,8 +26,8 @@ Dann im Browser `http://localhost:8000` öffnen, „Demo ausprobieren“ (Beispi
 ## Tests
 
 `http://localhost:8000/tests.html` prüft die Rechenlogik (Trainings, Rekorde, Geister,
-Comeback, 7-Tage-Schnitt, Level, Statistik, Standort, Sauna) und den Abgleich mit zwei Geräten
-gegen einen simulierten Server (`js/tests-sync.js`). Erwartet wird: „Alle 44 Tests bestanden“.
+7-Tage-Schnitt, Level, Statistik, Standort, Sauna) und den Abgleich mit zwei Geräten
+gegen einen simulierten Server (`js/tests-sync.js`). Erwartet wird: „Alle … Tests bestanden“.
 
 ## Aufbau
 
@@ -38,7 +38,7 @@ gegen einen simulierten Server (`js/tests-sync.js`). Erwartet wird: „Alle 44 T
 | `js/app.js` | Start, Modus (Demo/lokal), Router (`#/…`) |
 | `js/db.js` | Lokale Datenbank (IndexedDB) mit Outbox für den späteren Sync |
 | `js/data.js` | Daten-Schnappschuss, Meldungen zu neuen Abzeichen und Level-Aufstiegen |
-| `js/stats.js` | Reine Rechenfunktionen: Trainings, Rekorde, Geister, Comeback, Körper, Statistik, Rückblicke |
+| `js/stats.js` | Reine Rechenfunktionen: Trainings, Rekorde, Geister, Körper, Statistik, Rückblicke |
 | `js/rewards.js` | Erfahrungspunkte, Level, Abzeichen |
 | `js/fun.js` | Lustige Vergleiche („so schwer wie 25 Autos“) |
 | `js/demo.js` | Beispieldaten für den Demo-Modus |
@@ -62,7 +62,6 @@ gegen einen simulierten Server (`js/tests-sync.js`). Erwartet wird: „Alle 44 T
   Rekord und hat eine eigene Statistik.
 - **Sync:** Alles wird zuerst lokal gespeichert. Die Outbox wird hochgeladen, danach holt die App
   alles mit `synced_at` > letztem Abruf. Bei Konflikten gewinnt die jüngere Änderung.
-- **Comeback:** ab 14 Tagen Pause an einem Gerät wird das Gewicht um 10 % tiefer
-  vorgeschlagen, ab 28 Tagen um 20 %.
+- **Nach Pausen:** Vorgeschlagen wird immer das Gewicht vom letzten Training, ohne Abzug.
 - Studio-Logos sind **nicht** im Code enthalten (fremde Marke, öffentliches Repo). Jede
   Person lädt das Bild selbst über „⋯“ im Studio hoch.

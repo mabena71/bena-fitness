@@ -12,7 +12,7 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Phase | Thema | Details | Wer | Modell | Aufwand | Prio | Status | Abhängig von |
 |---|---|---|---|---|---|---|---|---|---|
-| 33 | 1 | Supabase-Pausen verhindern | Gratis-Projekte werden nach etwa einer Woche ohne Nutzung pausiert. Entweder Projekt in «benaapps GmbH» (PRO, tägliche Backups, kostenpflichtig) übertragen oder gratis bleiben und regelmässig nutzen | Maurice | – | 10 | hoch | offen | – |
+| 33 | 1 | Supabase-Pausen verhindern | Gratis-Projekte werden nach 1 Woche ohne Nutzung pausiert, PRO-Projekte nie. Übertragen nach «benaapps GmbH» kostet rund 10 USD/Monat zusätzlich (Stand Supabase-Doku 01.01.2027; die 10 USD Gutschrift gelten pro Organisation und sind dort schon verbraucht), kein Unterbruch, Adresse und Schlüssel bleiben gleich, nicht rückgängig zu machen. Wartet auf Bestätigung des Betrags | Maurice | – | 10 | hoch | offen | – |
 | 34 | 1 | Schritte von Maurice fehlen seit 24.10. | Gewicht kam weiter an (bis 29.11.), Schritte nur bis 24.10.; bei Sabine bis 28.11. vorhanden. Withings-Abruf prüfen | Claude + Maurice | Sonnet | 30 | mittel | offen | – |
 | 1 | 1 | Studio-Test | Geräte mit Foto anlegen, Sätze erfassen, Flugmodus, Sauna, Standort speichern; Feedback mit Screenshots. Erster Teil erledigt (Standort gespeichert, Sauna erfasst) | Maurice | – | 60 | hoch | in Arbeit | – |
 | 2 | 1 | Feedback einarbeiten | Anpassungen nach dem Studio-Test | Claude | Sonnet | 60 | hoch | laufend | 1 |
@@ -39,6 +39,7 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Thema | Details | Erledigt am |
 |---|---|---|---|
+| E58 | Kein Abzug mehr nach Pausen | Die App schlägt immer das Gewicht vom letzten Training vor; Abzug (−10 % ab 14 Tagen, −20 % ab 28 Tagen) und Hinweis «Sanfter Wiedereinstieg» entfernt (Wunsch Maurice 01.01.2027). Version 2027.01.01-2 | 01.01.2027 |
 | E57 | Supabase wieder in Betrieb | Projekt «bena-fit» war pausiert, am 01.01.2027 fortgesetzt. Kontrolle: Login-Dienst und vier Functions antworten, Daten vollständig (Maurice 164 Sätze, Sabine 519), Withings-Verbindungen vorhanden (Nr. 32) | 01.01.2027 |
 | E56 | Sicherung ins neue Konto einspielen | «Sicherung einspielen» schreibt Daten aus einem früheren Konto auf das angemeldete Konto um (vorher hätte der Abgleich blockiert); Test dazu. Version 2027.01.01-1 | 01.01.2027 |
 | E55 | Rettungs-Knopf im Willkommen | Sind auf dem Gerät noch Daten eines Kontos gespeichert, lassen sie sich ohne Anmeldung als Sicherung herunterladen. Version 2026.12.20-1 | 20.12.2026 |

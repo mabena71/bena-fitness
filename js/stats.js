@@ -3,8 +3,6 @@ import { categoryOf } from './ui.js';
 
 export const DAY = 86400000;
 export const SESSION_GAP_H = 3;
-export const COMEBACK_DAYS = 14;
-export const COMEBACK_HARD_DAYS = 28;
 
 const p2 = n => String(n).padStart(2, '0');
 export function dayKey(d) { d = new Date(d); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; }
@@ -165,16 +163,6 @@ export function roundStep(v, step = 2.5) {
   return Math.round(r * 100) / 100;
 }
 
-export function comeback(exSets, now = new Date()) {
-  const ws = working(exSets);
-  if (!ws.length) return null;
-  const last = ws.reduce((m, s) => (s.performed_at > m ? s.performed_at : m), '');
-  const days = daysBetween(last, now);
-  if (days >= COMEBACK_HARD_DAYS) return { days, factor: 0.8 };
-  if (days >= COMEBACK_DAYS) return { days, factor: 0.9 };
-  return null;
-}
-
 /** Vorbelegung für die nächste Eingabe. */
 export function prefill(exSets, ex, now = new Date()) {
   const today = dayKey(now);
@@ -187,7 +175,6 @@ export function prefill(exSets, ex, now = new Date()) {
   const lastSession = before.filter(s => dayKey(s.performed_at) === lastDay);
   const fromLast = lastSession[todays.length] || null;
   const ref = fromLast || [...todays].reverse().find(s => !s.is_warmup) || todays[todays.length - 1] || null;
-  const step = ex.step || (ex.kind === 'free' ? 1 : 2.5);
   if (ex.kind === 'sauna') return { duration_min: ref ? ref.duration_min : 12 };
   if (!ref) {
     return ex.kind === 'cardio' ? { duration_min: 20, distance_km: null } : { weight_kg: ex.kind === 'bodyweight' ? null : 20, reps: 10 };
@@ -195,13 +182,6 @@ export function prefill(exSets, ex, now = new Date()) {
   if (ex.kind === 'cardio') return { duration_min: ref.duration_min, distance_km: ref.distance_km };
   const out = { weight_kg: ref.weight_kg ?? null, reps: ref.reps };
   if (fromLast && fromLast.is_warmup) out.is_warmup = true;
-  if (fromLast) {
-    const cb = comeback(before, now);
-    if (cb && out.weight_kg) {
-      out.weight_kg = roundStep(out.weight_kg * cb.factor, step);
-      out.comeback = cb;
-    }
-  }
   return out;
 }
 

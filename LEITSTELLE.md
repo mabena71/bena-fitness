@@ -52,7 +52,7 @@ Lies zuerst diese Datei, dann [TODO.md](TODO.md). Die Vorgeschichte steht in der
 
 - Maurices Studios Bellevue, Archhöfe, Win4 (Activfitness) – nur noch als seine Daten, nicht mehr im Code vorgegeben (Nr. 24). **Keine Activfitness-Logos/Marke ins Repo** (öffentlich); Studio-Bilder lädt jeder selbst hoch (künftig nur für sich selbst sichtbar).
 - Kategorien Push / Pull / Legs + Bauch/Rumpf, Cardio, Erholung. Sauna (Win4: Bio-Sauna, Dampfbad, Hot-Sauna) zählt nicht als Training, aber als Studiobesuch.
-- **Vorbelegung Satz für Satz:** n-ter Satz heute = n-ter Satz vom letzten Trainingstag (inkl. Aufwärmsatz mit Haken); Comeback-Abschlag nach Pausen.
+- **Vorbelegung Satz für Satz:** n-ter Satz heute = n-ter Satz vom letzten Trainingstag (inkl. Aufwärmsatz mit Haken); **kein** Abzug nach Pausen (Comeback-Abschlag am 01.01.2027 entfernt, Wunsch Maurice).
 - **Rekorde** bei Gewichten erst ab **8 Wiederholungen**; Aufwärmsätze zählen nie.
 - **Gerätefotos:** Darstellung «Farbstift» oder «Gerät hervorgehoben» (Gerät als Foto, Umgebung als Zeichnung; Freistellen mit @imgly/background-removal 1.4.5 über esm.sh, Modell «small», einmalig ~40 MB, auf dem Handy bis ~2 Min., Abbruch nach 3 Min. → Farbstift). WebGPU geht mit dieser Bibliothek nicht (geprüft). Am PC umgestellte Fotos kommen per Abgleich aufs Handy.
 - **Schritte-Ziel** pro Person (Standard 10'000), Serie «Tage in Folge» **ohne Joker**, perfekte Woche.
