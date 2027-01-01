@@ -105,7 +105,8 @@ export async function signIn(email, password) {
 export async function signOut() {
   stopAutoSync();
   if (!client) return;
-  await client.auth.signOut();
+  // nur dieses Gerät abmelden (Standard von Supabase wäre «global»: alle Geräte des Kontos)
+  await client.auth.signOut({ scope: 'local' });
 }
 
 function toRemote(table, row, uid) {
