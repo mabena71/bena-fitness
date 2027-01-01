@@ -1,6 +1,8 @@
 # Supabase neu aufbauen (Nr. 32)
 
-Das Projekt «bena-fit» (`slvrawfomzgmyytzdnfx`) ist seit dem 13.12.2026 nicht mehr auffindbar (Adresse existiert nicht, fehlt in der Organisation «benaapps GmbH»). Ursache ungeklärt, Ticket SU-594624 ohne inhaltliche Antwort geschlossen.
+**Notfall-Anleitung, zurzeit nicht nötig.** Am 01.01.2027 stellte sich heraus: Das Projekt «bena-fit» (`slvrawfomzgmyytzdnfx`) war nicht gelöscht, sondern nur **pausiert**. Es liegt in der eigenen Gratis-Organisation «bena-fit» (`iuvhujhnmkwcqxnhyqaq`), nicht in «benaapps GmbH». Wiederherstellung am 01.01.2027 gestartet.
+
+**Erst prüfen, wenn die Anmeldung «Failed to fetch» meldet:** supabase.com/dashboard/organizations → «bena-fit» → «Resume project».
 
 **Sicherungen** liegen in `.claude/sicherungen/` (nicht im Repo, nie committen: Gesundheitsdaten). Maurice: vorhanden, Probe-Einspielung am 01.01.2027 gegen simulierten Server vollständig. Sabine und Remy: fehlen noch.
 

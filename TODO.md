@@ -12,7 +12,7 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Phase | Thema | Details | Wer | Modell | Aufwand | Prio | Status | Abhängig von |
 |---|---|---|---|---|---|---|---|---|---|
-| 32 | 1 | Supabase neu aufbauen | Projekt «bena-fit» ist seit 13.12.2026 weg, Anmeldung und Abgleich gehen nicht. Ablauf und Reihenfolge: `docs/NEUAUFBAU.md`. Sicherung Maurice vorhanden und probeweise eingespielt; Sabine und Remy fehlen noch | Claude + Maurice | Opus | 90 | hoch | in Arbeit | – |
+| 32 | 1 | Supabase wieder in Betrieb | Projekt «bena-fit» war nur pausiert (eigene Gratis-Organisation), Wiederherstellung am 01.01.2027 gestartet. Danach prüfen: Anmeldung, Daten, Withings, Functions; entscheiden, wie künftige Pausen verhindert werden | Claude + Maurice | Opus | 30 | hoch | in Arbeit | – |
 | 1 | 1 | Studio-Test | Geräte mit Foto anlegen, Sätze erfassen, Flugmodus, Sauna, Standort speichern; Feedback mit Screenshots. Erster Teil erledigt (Standort gespeichert, Sauna erfasst) | Maurice | – | 60 | hoch | in Arbeit | – |
 | 2 | 1 | Feedback einarbeiten | Anpassungen nach dem Studio-Test | Claude | Sonnet | 60 | hoch | laufend | 1 |
 | 3 | 1 | Sabine und Remy anmelden | Sabine ist angemeldet (Name fehlt noch), Remy hat sich angemeldet; Claude prüft danach in der Datenbank | Sabine, Remy | – | 10 | hoch | in Arbeit | – |
