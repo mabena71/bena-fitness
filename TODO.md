@@ -12,6 +12,7 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Phase | Thema | Details | Wer | Modell | Aufwand | Prio | Status | Abhängig von |
 |---|---|---|---|---|---|---|---|---|---|
+| 32 | 1 | Supabase neu aufbauen | Projekt «bena-fit» ist seit 13.12.2026 weg, Anmeldung und Abgleich gehen nicht. Ablauf und Reihenfolge: `docs/NEUAUFBAU.md`. Sicherung Maurice vorhanden und probeweise eingespielt; Sabine und Remy fehlen noch | Claude + Maurice | Opus | 90 | hoch | in Arbeit | – |
 | 1 | 1 | Studio-Test | Geräte mit Foto anlegen, Sätze erfassen, Flugmodus, Sauna, Standort speichern; Feedback mit Screenshots. Erster Teil erledigt (Standort gespeichert, Sauna erfasst) | Maurice | – | 60 | hoch | in Arbeit | – |
 | 2 | 1 | Feedback einarbeiten | Anpassungen nach dem Studio-Test | Claude | Sonnet | 60 | hoch | laufend | 1 |
 | 3 | 1 | Sabine und Remy anmelden | Sabine ist angemeldet (Name fehlt noch), Remy hat sich angemeldet; Claude prüft danach in der Datenbank | Sabine, Remy | – | 10 | hoch | in Arbeit | – |
@@ -37,6 +38,8 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Thema | Details | Erledigt am |
 |---|---|---|---|
+| E56 | Sicherung ins neue Konto einspielen | «Sicherung einspielen» schreibt Daten aus einem früheren Konto auf das angemeldete Konto um (vorher hätte der Abgleich blockiert); Test dazu. Version 2027.01.01-1 | 01.01.2027 |
+| E55 | Rettungs-Knopf im Willkommen | Sind auf dem Gerät noch Daten eines Kontos gespeichert, lassen sie sich ohne Anmeldung als Sicherung herunterladen. Version 2026.12.20-1 | 20.12.2026 |
 | E54 | Speichern-Kachel kleiner | Goldene Kachel «Satz speichern» gleich gross wie das Gerätebild (96 × 96) mit grauem Rahmen (Wunsch Maurice 22.11.). Version 2026.11.22-4 | 22.11.2026 |
 | E53 | Verlauf: heute blau, gemischte Gewichte | Der heutige Tag steht nach dem ersten gespeicherten Satz blau zuoberst im Verlauf («Heute»); verschiedene Gewichte an einem Tag als «12×70 · 8×80» statt Bereich (Wunsch Maurice 22.11.). Version 2026.11.22-3 | 22.11.2026 |
 | E52 | Geräte-Ansicht neu geordnet | «Satz speichern» als quadratische goldene Kachel, daneben «Für einen anderen Tag nachtragen»; Reihenfolge: Erfassung → Verlauf → Heute → Entwicklung; Verlauf pro Tag auf einer Zeile (Datum · Gewicht · Wiederholungen · Volumen in t) (Wunsch Maurice 22.11.). Version 2026.11.22-2 | 22.11.2026 |

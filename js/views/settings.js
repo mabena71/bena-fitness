@@ -88,7 +88,8 @@ export default {
       if (!file) return;
       if (!(await confirmDialog('Sicherung einspielen? Einträge aus der Datei ersetzen gleiche Einträge auf diesem Gerät.', 'Einspielen'))) return;
       try {
-        const r = await restoreBackup(await file.text());
+        // Im Konto auf dieses Konto umschreiben: Die Sicherung kann aus einem früheren Konto stammen (andere Benutzer-ID)
+        const r = await restoreBackup(await file.text(), { userId: getMode() === 'cloud' ? db.currentUser() : null });
         toast(`Eingespielt: ${r.sets} Sätze, ${r.body_metrics} Messungen, ${r.photos} Fotos`, '', 4000);
         ctx.refresh();
       } catch (err) { toast(esc(err.message), '', 4000); }

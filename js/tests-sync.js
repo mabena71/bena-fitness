@@ -135,6 +135,17 @@ export async function runSyncTests() {
   ok(db.all('sets').every(s => s.user_id === uid) && db.get('exercises', le.id).photo_path === `${uid}/${le.id}.jpg`, 'Übernahme: Besitzer und Foto-Pfad aufs Konto umgeschrieben');
   r = await sync.sync();
   ok(!r.error && server.tables.sets && [...server.tables.sets.values()].some(s => s.weight_kg === 40), 'Übernahme: Daten danach hochgeladen', r.error);
+
+  // Sicherung aus einem früheren Konto (andere Benutzer-ID) in ein Konto mit bereits angelegtem Profil einspielen
+  const oldUid = '00000000-0000-4000-8000-0000000000aa', N = 'fitness-test-new';
+  const old = JSON.parse(backup);
+  old.tables.profiles = [{ id: oldUid, user_id: oldUid, display_name: 'Alex', settings: { stepGoal: 8000 } }];
+  await db.deleteDatabase(N).catch(() => {});
+  await db.open(N, uid);
+  await db.put('profiles', { id: uid, display_name: 'Neu' });
+  await restoreBackup(JSON.stringify(old), { userId: uid });
+  ok(db.all('profiles').length === 1 && db.get('profiles', uid).display_name === 'Alex', 'Altes Konto: genau ein Profil, auf das neue Konto umgeschrieben', JSON.stringify(db.all('profiles')));
+  await db.deleteDatabase(N).catch(() => {});
   await db.deleteDatabase(L).catch(() => {});
   await db.deleteDatabase(C).catch(() => {});
 
