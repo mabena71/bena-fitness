@@ -39,6 +39,7 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Thema | Details | Erledigt am |
 |---|---|---|---|
+| E61 | «Satz speichern» breiter | Goldener Knopf breit und niedriger, daneben klein «Nachtragen» (vorher «Für einen anderen Tag nachtragen»). Version 2027.01.02-2 | 02.01.2027 |
 | E60 | Aufwärmsätze im Verlauf | Der Verlauf beim Gerät zeigt auch die Aufwärmsätze, in Grau (auch am heutigen Tag); sie zählen weiterhin nicht zum Volumen. Version 2027.01.02-1 | 02.01.2027 |
 | E59 | Abmelden nur auf diesem Gerät | «Abmelden» beendete die Sitzung auf allen Geräten des Kontos, jetzt nur noch auf dem eigenen. Version 2027.01.01-3 | 01.01.2027 |
 | E58 | Kein Abzug mehr nach Pausen | Die App schlägt immer das Gewicht vom letzten Training vor; Abzug (−10 % ab 14 Tagen, −20 % ab 28 Tagen) und Hinweis «Sanfter Wiedereinstieg» entfernt (Wunsch Maurice 01.01.2027). Version 2027.01.01-2 | 01.01.2027 |
