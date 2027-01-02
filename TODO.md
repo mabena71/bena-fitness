@@ -39,6 +39,7 @@ BENA Fit soll später in den Google Play Store und den Apple App Store, ist also
 
 | Nr | Thema | Details | Erledigt am |
 |---|---|---|---|
+| E60 | Aufwärmsätze im Verlauf | Der Verlauf beim Gerät zeigt auch die Aufwärmsätze, in Grau (auch am heutigen Tag); sie zählen weiterhin nicht zum Volumen. Version 2027.01.02-1 | 02.01.2027 |
 | E59 | Abmelden nur auf diesem Gerät | «Abmelden» beendete die Sitzung auf allen Geräten des Kontos, jetzt nur noch auf dem eigenen. Version 2027.01.01-3 | 01.01.2027 |
 | E58 | Kein Abzug mehr nach Pausen | Die App schlägt immer das Gewicht vom letzten Training vor; Abzug (−10 % ab 14 Tagen, −20 % ab 28 Tagen) und Hinweis «Sanfter Wiedereinstieg» entfernt (Wunsch Maurice 01.01.2027). Version 2027.01.01-2 | 01.01.2027 |
 | E57 | Supabase wieder in Betrieb | Projekt «bena-fit» war pausiert, am 01.01.2027 fortgesetzt. Kontrolle: Login-Dienst und vier Functions antworten, Daten vollständig (Maurice 164 Sätze, Sabine 519), Withings-Verbindungen vorhanden (Nr. 32) | 01.01.2027 |

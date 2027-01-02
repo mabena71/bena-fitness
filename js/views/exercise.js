@@ -261,17 +261,16 @@ function historyHtml(sets, ex, today, limit) {
     if (!withWeight) {
       return `<div class="history-day line${cls}"><span class="d">${d === today ? 'Heute' : histDay(d)}</span><span class="s">${list.map(s => set(s, setText(s, ex.kind))).join(' · ')}</span>${notes}</div>`;
     }
-    // eine Zeile: Datum · Gewicht · Wiederholungen der Arbeitssätze · Volumen (Aufwärmsätze nur, wenn es keine Arbeitssätze gab).
+    // eine Zeile: Datum · Gewicht · Wiederholungen · Volumen. Aufwärmsätze stehen grau dabei, zählen aber nicht zum Volumen.
     // Gleiches Gewicht: «40 kg | 11 · 10 · 10»; verschiedene Gewichte: «12×70 · 8×80» über beide Spalten.
-    const shownSets = w.length ? w : list;
-    const same = new Set(shownSets.map(s => s.weight_kg || 0)).size === 1;
+    const same = new Set(list.map(s => s.weight_kg || 0)).size === 1;
     const day = `<span class="d">${d === today ? 'Heute' : histDay(d)}</span>`;
     const vols = `<span class="v">${vol ? tons(vol) : ''}</span>`;
     if (same) {
-      const kg = shownSets[0].weight_kg ? `${n1(shownSets[0].weight_kg)} kg` : '';
-      return `<div class="history-day line hist-grid${cls}">${day}<span class="kg">${kg}</span><span class="s">${shownSets.map(s => set(s, n0(s.reps))).join(' · ')}</span>${vols}${notes}</div>`;
+      const kg = list[0].weight_kg ? `${n1(list[0].weight_kg)} kg` : '';
+      return `<div class="history-day line hist-grid${cls}">${day}<span class="kg${w.length ? '' : ' warm'}">${kg}</span><span class="s">${list.map(s => set(s, n0(s.reps))).join(' · ')}</span>${vols}${notes}</div>`;
     }
-    return `<div class="history-day line hist-grid mixed${cls}">${day}<span class="s">${shownSets.map(s => set(s, `${n0(s.reps)}×${n1(s.weight_kg || 0)}`)).join(' · ')}</span>${vols}${notes}</div>`;
+    return `<div class="history-day line hist-grid mixed${cls}">${day}<span class="s">${list.map(s => set(s, `${n0(s.reps)}×${n1(s.weight_kg || 0)}`)).join('&nbsp;· ')}</span>${vols}${notes}</div>`;
   }).join('') + (byDay.length > limit ? '<button class="btn sm block" style="margin-top:8px" data-more>Mehr anzeigen</button>' : '');
 }
 
